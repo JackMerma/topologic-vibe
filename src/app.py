@@ -19,11 +19,19 @@ st.set_page_config(layout="wide", page_title="Topologic Vibe")
 
 st.markdown("""
     <style>
-        .block-container { padding-bottom: 0px; }
-        
-        /* Layout alignment for the chat input row */
-        [data-testid="stHorizontalBlock"] {
-            align-items: end;
+        [data-testid="stMainBlockContainer"] { padding: 3.75rem 1.5rem 0.5rem; }
+
+        /* Panels sized to the window instead of fixed pixels */
+        div:has(> .st-key-chat_box), div:has(> .st-key-viz) { flex: none !important; height: auto !important; }
+        .st-key-chat_box { flex: none !important; height: calc(100dvh - 13.75rem) !important; min-height: 12rem; }
+        .st-key-viz { flex: none !important; height: calc(100dvh - 5.25rem) !important; min-height: 20rem; }
+
+        /* Narrow windows: stack canvas below chat */
+        @media (max-width: 900px) {
+            .st-key-layout [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
+            .st-key-layout [data-testid="stColumn"] { min-width: 100%; }
+            .st-key-chat_box { height: 50dvh !important; }
+            .st-key-viz { height: 65dvh !important; }
         }
 
         /* Button Styling: White border/text for Dark background vibe */
@@ -102,19 +110,18 @@ session = st.session_state.topologic_session
 session_context = SessionContext(session=session)
 
 # 4. Layout
-col_chat, col_viz = st.columns([1, 2], gap="large")
+col_chat, col_viz = st.container(key="layout").columns([1, 2], gap="medium")
 
 with col_chat:
     # Control row for chat actions
-    ctrl_col1, ctrl_col2 = st.columns([1, 0.25])
-    with ctrl_col1:
+    with st.container(horizontal=True, wrap=False, vertical_alignment="center"):
         st.markdown("### TopologicVibe")
-    with ctrl_col2:
-        if st.button(label="", icon=":material/delete_outline:", help="Clear chat history", use_container_width=True):
+        if st.button(label="", icon=":material/delete:", help="Clear chat history"):
             session.messages = []
             st.session_state.messages = []
             st.rerun()
-    chat_container = st.container(height=650)
+    # height is overridden by the .st-key-chat_box CSS rule
+    chat_container = st.container(height=400, key="chat_box")
 
     if "messages" not in st.session_state:
         st.session_state.messages = session.get_messages()
@@ -127,20 +134,13 @@ with col_chat:
     # INPUT SECTION: 
     has_objects = len(session.items) > 0
     
-    input_row = st.container()
-    with input_row:
-        chat_col, btn_col = st.columns([8, 1.2])
-        
-        with chat_col:
-            prompt = st.chat_input("What do you want to build?")
-            
-        with btn_col:
-            if st.button(label="", 
-                         icon=":material/view_in_ar:",
-                         help="Show Session Objects", 
-                         disabled=not has_objects,
-                         use_container_width=True):
-                show_inventory(session)
+    with st.container(horizontal=True, wrap=False, vertical_alignment="center"):
+        prompt = st.chat_input("What do you want to build?")
+        if st.button(label="",
+                     icon=":material/view_in_ar:",
+                     help="Show Session Objects",
+                     disabled=not has_objects):
+            show_inventory(session)
 
     if prompt:
         # Save user message to session and UI
@@ -183,7 +183,7 @@ with col_chat:
         st.rerun()
 
 # VIZ SECTION
-with col_viz:
+with col_viz, st.container(key="viz"):
     objs = [obj for name, obj in session.items.items()]
     
     if not objs:
@@ -212,7 +212,6 @@ with col_viz:
                 trace.marker.color = '#FF7043'
         
         fig.update_layout(
-            height=750, 
             margin=dict(l=0, r=0, b=0, t=0),
             paper_bgcolor='#0E1117',
             plot_bgcolor='#0E1117',
@@ -225,4 +224,5 @@ with col_viz:
             )
         )
         
-        st.plotly_chart(fig, width='stretch', theme=None)
+        st.plotly_chart(fig, width='stretch', height='stretch', theme=None,
+                        alt="3D view of the session objects")
