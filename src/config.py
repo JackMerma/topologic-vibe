@@ -1,15 +1,14 @@
 # General
-import os
 import streamlit as st
 
 # LangChain
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_openai import ChatOpenAI
 
-
-os.environ["GEMINI_API_KEY"] = st.secrets["GEMINI_API_KEY"]
 
 def create_model():
-    return ChatGoogleGenerativeAI(
-        model=st.secrets["GEMINI_MODEL"],
+    return ChatOpenAI(
+        model=st.secrets["OPENAI_MODEL"],
+        api_key=st.secrets["OPENAI_API_KEY"],
+        use_responses_api=True,
         max_retries=2,
     )

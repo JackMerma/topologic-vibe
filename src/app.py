@@ -162,10 +162,14 @@ with col_chat:
             stream_mode="updates",
         ):
             for step, data in chunk.items():
-                content = data['messages'][-1].content_blocks
                 if step == "model":
+                    message = data["messages"][-1]
                     # extract text or tool_call placeholder
-                    piece = content[0]["text"] if content[0]["type"] != "tool_call" else f"Using '{content[0]['name']}' tool ..."
+                    piece = message.text or "\n\n".join(
+                        f"Using '{call['name']}' tool ..." for call in message.tool_calls
+                    )
+                    if not piece:
+                        continue
                     last_assistant_text = piece
                     with chat_container:
                         with st.chat_message("assistant"):

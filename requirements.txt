@@ -2,7 +2,7 @@ scikit-learn
 
 # AI
 langchain
-langchain-google-genai
+langchain-openai
 streamlit
 
 # Topologic
