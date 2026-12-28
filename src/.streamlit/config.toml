@@ -1,0 +1,14 @@
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#0037FF"
+backgroundColor = "#F5F5F2"
+secondaryBackgroundColor = "#E9EBF2"
+textColor = "#0D0D0D"
+borderColor = "#0037FF"
+linkColor = "#0037FF"
+font = "'Host Grotesk':https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&display=swap"
+baseRadius = "none"
+buttonRadius = "none"

@@ -1,0 +1,170 @@
+:root {
+  --u: calc(100vw / 24);
+  --blue: #0037ff; --paper: #f5f5f2; --ink: #0d0d0d; --rule: rgba(13, 13, 13, .07);
+  --block: max(var(--u), 3.75rem);
+  --entry: 4.75rem;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* ---------- Sheet: one grid, everything sits on it ---------- */
+body {
+  background:
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px) 0 0 / var(--u) var(--u),
+    linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / var(--u) var(--u),
+    var(--paper) !important;
+}
+[data-testid="stApp"], [data-testid="stMain"], [data-testid="stAppViewContainer"] { background: transparent !important; }
+[data-testid="stHeader"] { display: none; }
+[data-testid="stMainBlockContainer"] { padding: 0 !important; max-width: none; }
+[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] { gap: 0; }
+i, .tv-logo, .tv-drawing { background-size: 100% 100%; background-repeat: no-repeat; }
+.st-key-boot, .st-key-rev { position: absolute; width: 0 !important; height: 0; overflow: hidden; }
+.stApp :focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+
+/* ---------- Top bar ---------- */
+div:has(> .st-key-bar), .st-key-bar { height: var(--u) !important; min-height: 3.25rem; flex: none !important; }
+.st-key-bar { margin: 0 !important; padding: 0 !important; overflow: hidden; border-bottom: 1px solid var(--blue); align-items: stretch !important; }
+.tv-brand { display: flex; align-items: center; height: max(var(--u), 3.25rem); }
+.tv-brand b, .tv-brand i { flex: none; width: max(var(--u), 3.25rem); height: 100%; }
+.tv-brand b { background-color: var(--blue); background-size: 78%; background-position: center; }
+.tv-brand h1 { font-size: 1.5rem; font-weight: 400; letter-spacing: -.02em; padding: 0 1.25rem; margin: 0; white-space: nowrap; }
+.tv-brand span { display: flex; height: 100%; }
+.tv-brand i { transition: rotate .5s var(--ease); animation: tv-pop .5s var(--ease) calc(1.6s + var(--d) * 90ms) backwards; }
+.tv-brand i:hover { rotate: 90deg; }
+
+.st-key-bar [data-testid="stButton"], .st-key-bar .stTooltipIcon, .st-key-bar [data-testid="stTooltipHoverTarget"] { height: 100%; }
+.st-key-bar button {
+  width: calc(var(--u) * 2); min-width: 7rem; height: max(var(--u), 3.25rem);
+  padding: .5rem .7rem; border: 0; border-left: 1px solid var(--blue);
+  transition: background .2s, color .2s;
+}
+.st-key-bar button p { font-size: 1.05rem; }
+.st-key-objects button { background: var(--blue); color: var(--paper); align-items: flex-start; justify-content: flex-start; }
+.st-key-clear button { background: var(--paper); color: var(--blue); align-items: flex-end; justify-content: flex-end; }
+.st-key-objects button:hover { background: var(--ink); color: var(--paper); }
+.st-key-objects button > * { justify-content: flex-start; }
+.st-key-clear button > * { justify-content: flex-end; }
+.st-key-clear button:hover { background: var(--blue); color: var(--paper); }
+.st-key-objects button:disabled { background: transparent; color: rgba(13, 13, 13, .55); }
+
+/* ---------- Chat ---------- */
+.st-key-layout [data-testid="stColumn"] > [data-testid="stVerticalBlock"] { gap: 0; }
+.st-key-layout [data-testid="stColumn"]:first-child { border-right: 1px solid var(--blue); }
+div:has(> .st-key-chat_box), div:has(> .st-key-viz), div:has(> .st-key-plot) { flex: none !important; height: auto !important; }
+.st-key-chat_box {
+  flex: none !important; border: 0 !important; padding: 1.25rem !important;
+  height: calc(100dvh - max(var(--u), 3.25rem) - var(--entry)) !important; min-height: 12rem;
+  scrollbar-color: var(--blue) transparent; scrollbar-width: thin;
+}
+[data-testid="stChatMessage"] { padding: .8rem 1rem; width: fit-content; max-width: 88%; animation: tv-lay .45s var(--ease) backwards; }
+[data-testid="stChatMessage"] > [data-testid*="Avatar"] { display: none; }
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) { background: var(--blue); margin-left: auto; }
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) * { color: var(--paper); }
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) { background: var(--paper); border: 1px solid var(--blue); }
+[data-testid="stChatMessage"] p { overflow-wrap: anywhere; line-height: 1.4; }
+
+.st-key-ideas button {
+  width: 100%; min-height: max(var(--u), 3.5rem); padding: .6rem .8rem; justify-content: flex-start; align-items: flex-start;
+  background: var(--paper); border: 1px solid var(--blue); color: var(--blue); margin-top: -1px; text-align: left;
+  transition: background .2s, color .2s, padding .3s var(--ease);
+}
+.st-key-ideas button > * { justify-content: flex-start; }
+.st-key-ideas button:hover { background: var(--blue); color: var(--paper); padding-left: 1.6rem; }
+.st-key-ideas p { font-size: 1.1rem; }
+
+.st-key-entry { height: var(--entry); border-top: 1px solid var(--blue); background: var(--paper); }
+[data-testid="stChatInput"], [data-testid="stChatInput"] > div { height: 100%; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+.st-key-entry [data-testid="stChatInput"] { min-height: calc(var(--entry) - 1px); }
+[data-testid="stChatInputSubmitButton"] { background: var(--blue) !important; color: var(--paper) !important; width: 2.75rem; height: 2.75rem; transition: background .2s; }
+[data-testid="stChatInputSubmitButton"]:disabled { background: transparent !important; color: var(--blue) !important; }
+[data-testid="stChatInputSubmitButton"]:hover:enabled { background: var(--ink) !important; }
+
+.st-key-entry textarea:focus-visible { outline: none; }
+.st-key-entry:focus-within { box-shadow: inset 0 0 0 2px var(--blue); }
+
+.tv-busy { color: var(--blue); width: 9rem; padding: .25rem 0; }
+.tv-busy span { display: block; height: 9px; margin-bottom: .35rem; border: solid var(--blue); border-width: 0 1px;
+  background: linear-gradient(var(--blue), var(--blue)) center / 100% 1px no-repeat; animation: tv-measure 1.4s var(--ease) infinite alternate; }
+
+/* ---------- Drawing ---------- */
+.st-key-viz { position: relative; flex: none !important; height: calc(100dvh - max(var(--u), 3.25rem)) !important; min-height: 20rem; overflow: hidden; }
+.st-key-plot { position: relative; flex: none !important; height: calc(100dvh - max(var(--u), 3.25rem) - var(--block)) !important; min-height: 14rem; }
+.st-key-plot::before {
+  content: ""; position: absolute; inset: 1.25rem; pointer-events: none;
+  --h: linear-gradient(var(--blue), var(--blue));
+  background: var(--h) 0 0/1.25rem 1px, var(--h) 0 0/1px 1.25rem, var(--h) 100% 0/1.25rem 1px, var(--h) 100% 0/1px 1.25rem,
+    var(--h) 0 100%/1.25rem 1px, var(--h) 0 100%/1px 1.25rem, var(--h) 100% 100%/1.25rem 1px, var(--h) 100% 100%/1px 1.25rem;
+  background-repeat: no-repeat; transition: inset .8s var(--ease);
+}
+.stApp:has(.tv-busy) .st-key-plot::before { inset: 3rem; }
+
+.tv-block { display: flex; height: var(--block); margin: 0 !important; padding: 0 !important; border-top: 1px solid var(--ink); background: var(--paper); }
+.tv-block > div { margin: 0 !important; flex: 1 1 0; min-width: 0; padding: .5rem .7rem; border-right: 1px solid var(--ink); display: flex; flex-direction: column; justify-content: space-between; }
+.tv-block > div:nth-child(5) { flex-grow: 2; background: var(--blue); color: var(--paper); }
+.tv-block > div:nth-child(5) dt { color: var(--paper); }
+.tv-block .tv-hatch { border-right: 0; background: repeating-linear-gradient(-55deg, transparent 0 6px, rgba(13, 13, 13, .5) 6px 7px); }
+.tv-block dt, .tv-block dd { padding: 0; }
+.tv-block dt { margin: 0; font-size: .8rem; line-height: 1; color: rgba(13, 13, 13, .65); }
+.tv-block dd { margin: 0; font-size: 1.35rem; line-height: 1; letter-spacing: -.02em; white-space: nowrap; animation: tv-rise .6s var(--ease); }
+
+/* ---------- Empty sheet ---------- */
+.tv-empty { position: relative; height: calc(100dvh - max(var(--u), 3.25rem)); }
+.tv-empty h2 { position: absolute; z-index: 1; left: var(--u); top: calc(var(--u) * .85); margin: 0; padding: 0; font-weight: 400; font-size: clamp(2.2rem, 4.3vw, 5rem); line-height: 1.08; letter-spacing: -.035em; }
+.tv-empty p { position: absolute; z-index: 1; left: var(--u); bottom: var(--u); width: calc(var(--u) * 5); margin: 0; font-size: 1.1rem; line-height: 1.35; }
+.tv-hero { position: absolute; right: 0; bottom: 0; width: calc(var(--u) * 8); height: calc(var(--u) * 8); }
+.tv-drawing { position: absolute; inset: 0; background-size: contain; background-position: center; pointer-events: none; }
+.tv-hero > i { position: absolute; left: calc(var(--c) * var(--u)); top: calc(var(--r) * var(--u)); width: var(--u); height: var(--u); outline: 1px solid var(--blue);
+  animation: tv-pop .5s var(--ease) calc(2s + var(--d) * 70ms) backwards; transition: rotate .5s var(--ease); }
+.tv-hero > i:hover { rotate: 90deg; }
+
+/* ---------- Dialog ---------- */
+[data-testid="stDialog"] [role="dialog"] { border: 1px solid var(--blue); box-shadow: none; }
+
+/* ---------- Effect layers (fx.js) ---------- */
+.tv-loader, .tv-cover, .tv-trail { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.tv-loader { z-index: 1000000; background: var(--blue); display: grid; place-content: center; justify-items: center; gap: 2rem; }
+.tv-mark { width: 9rem; height: 9rem; }
+.tv-rule { width: 15rem; height: 9px; border: solid var(--paper); border-width: 0 1px; background: linear-gradient(var(--paper), var(--paper)) center / 100% 1px no-repeat; animation: tv-measure 1.2s var(--ease) infinite alternate; }
+.tv-trail { z-index: -1; }
+.tv-cover { z-index: 1000000; }
+.tv-reveal { position: fixed; z-index: 100; overflow: hidden; pointer-events: none; }
+.tv-cover i, .tv-trail i, .tv-reveal i { position: absolute; display: block; }
+.tv-cover i { background-color: var(--blue); animation: tv-lift .55s var(--ease) forwards; }
+.tv-reveal i { background-color: var(--paper); box-shadow: inset 0 0 0 .5px rgba(0, 55, 255, .35); animation: tv-lift .6s var(--ease) forwards; }
+.tv-reveal i.solid { background-color: var(--blue); }
+.tv-trail i { animation: tv-ghost 1.3s ease-out forwards; }
+.tv-trail .line { box-shadow: inset 0 0 0 1px var(--blue); }
+.tv-trail .marks {
+  --h: linear-gradient(var(--blue), var(--blue));
+  background: var(--h) 0 0/20% 1px, var(--h) 0 0/1px 20%, var(--h) 100% 0/20% 1px, var(--h) 100% 0/1px 20%,
+    var(--h) 0 100%/20% 1px, var(--h) 0 100%/1px 20%, var(--h) 100% 100%/20% 1px, var(--h) 100% 100%/1px 20%;
+  background-repeat: no-repeat;
+}
+
+@keyframes tv-pop { from { scale: 0; } }
+@keyframes tv-lay { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes tv-rise { from { translate: 0 100%; opacity: 0; } }
+@keyframes tv-lift { to { transform: perspective(400px) rotateY(90deg); opacity: 0; } }
+@keyframes tv-ghost { 0% { opacity: 0; } 8%, 45% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes tv-measure { from { transform: scaleX(.25); } }
+
+/* ---------- Narrow windows: drawing under chat ---------- */
+@media (max-width: 900px) {
+  :root { --u: calc(100vw / 12); }
+  .st-key-layout [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
+  .st-key-layout [data-testid="stColumn"] { min-width: 100%; border-right: 0 !important; }
+  .st-key-chat_box { height: 45dvh !important; }
+  .st-key-viz { height: 75dvh !important; border-top: 1px solid var(--blue); }
+  .st-key-plot { height: calc(75dvh - var(--block)) !important; }
+  .tv-empty { height: 75dvh; }
+  .tv-empty p { display: none; }
+}
+@media (max-width: 640px) {
+  .tv-brand span, .tv-block .tv-hatch { display: none; }
+  .tv-brand h1 { font-size: 1.1rem; padding: 0 .75rem; }
+  .st-key-bar button { min-width: 4.75rem; }
+  .tv-block dd { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stApp *, .stApp *::before, .tv-loader * { animation: none !important; transition: none !important; }
+}
